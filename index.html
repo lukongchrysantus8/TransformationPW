@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Servant Leadership Institute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #1A3C6E;
+      --navy-dark: #0f2547;
+      --gold: #C9A84C;
+      --gold-light: #e8c97a;
+      --cream: #FAF8F3;
+      --charcoal: #1c1c1e;
+      --mid: #6b7280;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--charcoal); background: #fff; line-height: 1.7; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6%; background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.2);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.08); }
+    .logo-mark {
+      font-family: var(--serif); font-size: 1.6rem; font-weight: 700;
+      color: var(--navy); letter-spacing: .04em;
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .logo-mark span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      font-size: .88rem; font-weight: 500; text-decoration: none;
+      color: var(--charcoal); letter-spacing: .03em; transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .btn-lang {
+      font-family: var(--sans); font-size: .78rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      background: var(--navy); color: #fff; border: none;
+      padding: 6px 14px; border-radius: 4px; cursor: pointer;
+      transition: background .25s;
+    }
+    .btn-lang:hover { background: var(--gold); color: var(--charcoal); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 60%, #2a5298 100%);
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0; opacity: .06;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,.5) 60px, rgba(201,168,76,.5) 61px),
+                        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,.5) 60px, rgba(201,168,76,.5) 61px);
+    }
+    .hero-glow {
+      position: absolute; width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(201,168,76,.15) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center;
+      max-width: 820px; padding: 0 24px; padding-top: 80px;
+    }
+    .hero-badge {
+      display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold); border: 1px solid rgba(201,168,76,.4);
+      padding: 6px 18px; border-radius: 40px; margin-bottom: 28px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-content h1 {
+      font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 700; color: #fff; line-height: 1.18; margin-bottom: 20px;
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero-content h1 em { color: var(--gold); font-style: italic; }
+    .hero-content p {
+      font-size: 1.08rem; color: rgba(255,255,255,.78); max-width: 600px;
+      margin: 0 auto 38px; animation: fadeUp .8s .28s ease both;
+    }
+    .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: fadeUp .8s .4s ease both; }
+    .btn { display: inline-block; padding: 13px 32px; font-family: var(--sans); font-size: .9rem; font-weight: 600; border-radius: 6px; text-decoration: none; cursor: pointer; border: none; transition: all .25s; letter-spacing: .03em; }
+    .btn-gold { background: var(--gold); color: var(--charcoal); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.35); }
+    .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+    .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; transform: translateY(-2px); }
+    .hero-scroll { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); animation: bob 2s infinite; }
+    .hero-scroll svg { width: 24px; opacity: .5; }
+    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--navy-dark); padding: 28px 6%;
+      display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; color: var(--gold); }
+    .stat-label { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-top: 2px; }
+
+    /* SECTION BASE */
+    section { padding: 90px 6%; }
+    .section-label { font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 16px; }
+    .section-sub { font-size: 1rem; color: var(--mid); max-width: 560px; }
+
+    /* ABOUT */
+    #about { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 50px; }
+    .about-text p { color: var(--mid); margin-bottom: 18px; font-size: .97rem; }
+    .pillar-list { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .pillar { display: flex; align-items: flex-start; gap: 14px; }
+    .pillar-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pillar-icon svg { width: 18px; fill: var(--gold); }
+    .pillar-text strong { display: block; font-weight: 600; color: var(--navy); font-size: .92rem; }
+    .pillar-text span { font-size: .86rem; color: var(--mid); }
+    .about-card-col { display: flex; flex-direction: column; gap: 20px; }
+    .val-card { background: #fff; border-radius: 12px; padding: 28px; border-left: 4px solid var(--gold); box-shadow: 0 2px 20px rgba(0,0,0,.05); }
+    .val-card h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--navy); margin-bottom: 8px; }
+    .val-card p { font-size: .88rem; color: var(--mid); }
+
+    /* COURSE OVERVIEW */
+    #course { background: #fff; }
+    .modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; margin-top: 48px; }
+    .mod-card {
+      border: 1px solid #e8e8e8; border-radius: 12px; padding: 26px;
+      transition: all .25s; cursor: default; position: relative; overflow: hidden;
+    }
+    .mod-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+    .mod-card:hover { border-color: var(--gold); box-shadow: 0 8px 32px rgba(26,60,110,.1); }
+    .mod-card:hover::before { transform: scaleX(1); }
+    .mod-num { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .mod-card h3 { font-family: var(--serif); font-size: 1.15rem; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
+    .mod-card p { font-size: .84rem; color: var(--mid); }
+
+    /* PRICING */
+    #pricing { background: var(--cream); }
+    .pricing-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 780px; margin: 50px auto 0; }
+    .price-card {
+      background: #fff; border-radius: 16px; padding: 40px 36px;
+      border: 1.5px solid #e5e7eb; text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06); position: relative; overflow: hidden;
+    }
+    .price-card.featured { border-color: var(--gold); }
+    .price-badge { position: absolute; top: 18px; right: 18px; background: var(--gold); color: var(--charcoal); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+    .price-label { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-bottom: 18px; }
+    .price-amount { font-family: var(--serif); font-size: 3rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .price-sub { font-size: .83rem; color: var(--mid); margin-bottom: 28px; }
+    .price-features { list-style: none; margin-bottom: 32px; text-align: left; display: flex; flex-direction: column; gap: 10px; }
+    .price-features li { font-size: .88rem; color: var(--charcoal); display: flex; gap: 10px; align-items: flex-start; }
+    .price-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+    .payment-detail { background: var(--cream); border-radius: 8px; padding: 14px; text-align: left; margin-bottom: 24px; font-size: .82rem; color: var(--mid); }
+    .payment-detail strong { display: block; color: var(--navy); margin-bottom: 4px; font-size: .84rem; }
+
+    /* AUTH */
+    #auth-section { background: var(--navy-dark); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 80px; }
+    .auth-box { background: #fff; border-radius: 16px; padding: 44px 40px; width: 100%; max-width: 440px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+    .auth-box h2 { font-family: var(--serif); font-size: 1.9rem; color: var(--navy); margin-bottom: 8px; }
+    .auth-box p { font-size: .88rem; color: var(--mid); margin-bottom: 28px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: .8rem; font-weight: 600; color: var(--navy); letter-spacing: .05em; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #e0e0e0; border-radius: 7px;
+      font-family: var(--sans); font-size: .9rem; color: var(--charcoal);
+      transition: border-color .25s, box-shadow .25s; outline: none; background: #fafafa;
+    }
+    .form-group input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.15); background: #fff; }
+    .form-group input::placeholder { color: #aaa; }
+    .auth-note { background: #fef9ec; border: 1px solid rgba(201,168,76,.4); border-radius: 8px; padding: 12px 14px; font-size: .82rem; color: #8a6a00; margin-bottom: 20px; }
+    .auth-link { text-align: center; margin-top: 20px; font-size: .85rem; color: var(--mid); }
+    .auth-link a { color: var(--navy); font-weight: 600; text-decoration: none; }
+    .auth-link a:hover { color: var(--gold); }
+    .btn-full { width: 100%; padding: 14px; font-size: .95rem; }
+    .auth-back { background: none; border: none; color: rgba(255,255,255,.6); font-family: var(--sans); font-size: .85rem; cursor: pointer; margin-top: 18px; text-align: center; width: 100%; display: block; }
+    .auth-back:hover { color: #fff; }
+
+    /* DASHBOARD */
+    #dashboard { background: var(--cream); min-height: 100vh; padding-top: 100px; }
+    .dash-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; flex-wrap: wrap; gap: 16px; }
+    .dash-welcome { font-family: var(--serif); font-size: 1.8rem; color: var(--navy); }
+    .dash-welcome span { color: var(--gold); }
+    .progress-bar-wrap { background: #e5e7eb; border-radius: 40px; height: 10px; margin: 8px 0; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 40px; transition: width .6s ease; }
+    .progress-label { font-size: .78rem; color: var(--mid); }
+    .btn-logout { background: none; border: 1.5px solid #e0e0e0; color: var(--mid); font-family: var(--sans); font-size: .82rem; padding: 8px 18px; border-radius: 6px; cursor: pointer; transition: all .2s; }
+    .btn-logout:hover { border-color: #cc3333; color: #cc3333; }
+    .module-row {
+      background: #fff; border-radius: 12px; padding: 20px 24px;
+      display: flex; align-items: center; gap: 18px; margin-bottom: 12px;
+      border: 1.5px solid #e8e8e8; transition: all .2s;
+    }
+    .module-row:not(.locked):hover { border-color: var(--gold); box-shadow: 0 4px 18px rgba(26,60,110,.08); }
+    .module-row.locked { opacity: .5; }
+    .mod-num-badge { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: var(--gold); font-family: var(--serif); font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .module-row.locked .mod-num-badge { background: #d1d5db; color: #9ca3af; }
+    .mod-row-title { font-weight: 600; font-size: .92rem; color: var(--navy); }
+    .mod-row-sub { font-size: .78rem; color: var(--mid); margin-top: 2px; }
+    .score-badge { font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #d1fae5; color: #065f46; margin-left: auto; flex-shrink: 0; }
+    .lock-icon { margin-left: auto; color: #9ca3af; }
+    .btn-start { margin-left: auto; flex-shrink: 0; }
+    .btn-sm { padding: 8px 20px; font-size: .82rem; }
+
+    /* LESSON VIEW */
+    #course-content { display: none; }
+    .lesson-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .back-btn { background: none; border: 1.5px solid #e0e0e0; color: var(--mid); font-family: var(--sans); font-size: .82rem; padding: 8px 18px; border-radius: 6px; cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 6px; }
+    .back-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .lesson-body { background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 4px 24px rgba(0,0,0,.06); margin-bottom: 30px; }
+    .lesson-body h2 { font-family: var(--serif); font-size: 2rem; color: var(--navy); margin-bottom: 12px; }
+    .lesson-hook { font-style: italic; color: var(--mid); border-left: 3px solid var(--gold); padding-left: 18px; margin-bottom: 28px; font-size: .97rem; line-height: 1.8; }
+    .lesson-body h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--navy); margin: 28px 0 10px; }
+    .lesson-body h4 { font-size: 1rem; font-weight: 600; color: var(--navy); margin: 20px 0 8px; }
+    .lesson-body p { color: #444; margin-bottom: 14px; font-size: .95rem; }
+    .lesson-body ul { padding-left: 20px; margin-bottom: 14px; color: #444; font-size: .95rem; }
+    .lesson-body ul li { margin-bottom: 6px; }
+    .lesson-body blockquote { background: var(--cream); border-left: 4px solid var(--gold); padding: 16px 20px; border-radius: 0 8px 8px 0; color: var(--mid); font-style: italic; margin: 20px 0; font-size: .95rem; }
+    .verse-box { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); border-radius: 12px; padding: 28px 32px; margin-bottom: 28px; }
+    .verse-box h4 { font-family: var(--serif); font-size: 1rem; color: var(--gold); margin-bottom: 14px; letter-spacing: .06em; text-transform: uppercase; }
+    .verse-box ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .verse-box ul li { color: rgba(255,255,255,.85); font-size: .88rem; padding-left: 14px; position: relative; }
+    .verse-box ul li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: .7rem; top: 3px; }
+
+    /* QUIZ */
+    .quiz-box { background: #fff; border-radius: 16px; padding: 36px 40px; box-shadow: 0 4px 24px rgba(0,0,0,.06); }
+    .quiz-box h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--navy); margin-bottom: 24px; }
+    .quiz-item { margin-bottom: 26px; padding-bottom: 26px; border-bottom: 1px solid #f0f0f0; }
+    .quiz-item:last-child { border-bottom: none; }
+    .quiz-item p { font-weight: 600; font-size: .93rem; color: var(--charcoal); margin-bottom: 12px; }
+    .q-option { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid #e5e7eb; border-radius: 7px; margin-bottom: 7px; cursor: pointer; transition: all .2s; font-size: .88rem; color: #444; }
+    .q-option:hover { border-color: var(--gold); background: #fef9ec; }
+    .q-option input[type="radio"] { accent-color: var(--gold); }
+    .q-option.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    .q-option.wrong { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    .quiz-result { text-align: center; padding: 24px; border-radius: 12px; margin-bottom: 24px; }
+    .quiz-result.pass { background: #ecfdf5; border: 2px solid #10b981; }
+    .quiz-result.fail { background: #fef2f2; border: 2px solid #ef4444; }
+    .quiz-result .score-big { font-family: var(--serif); font-size: 3.5rem; font-weight: 700; }
+    .pass .score-big { color: #10b981; }
+    .fail .score-big { color: #ef4444; }
+    .quiz-result p { margin: 6px 0 0; color: var(--mid); font-size: .9rem; }
+
+    /* CERTIFICATE */
+    #cert-section { background: linear-gradient(160deg, var(--navy-dark), var(--navy)); border-radius: 20px; padding: 50px; text-align: center; margin-top: 40px; }
+    #cert-section h2 { font-family: var(--serif); font-size: 2.4rem; color: var(--gold); margin-bottom: 12px; }
+    #cert-section p { color: rgba(255,255,255,.75); margin-bottom: 28px; }
+    #certificate-canvas { border: 0; border-radius: 8px; display: none; max-width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+
+    /* CONTACT */
+    #contact { background: var(--navy-dark); }
+    #contact .section-label { color: var(--gold); }
+    #contact .section-title { color: #fff; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-top: 44px; }
+    .contact-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 28px; }
+    .contact-card h3 { font-family: var(--serif); font-size: 1.25rem; color: var(--gold); margin-bottom: 6px; }
+    .contact-card p { font-size: .88rem; color: rgba(255,255,255,.65); margin-bottom: 4px; }
+    .contact-card a { color: rgba(255,255,255,.8); text-decoration: none; }
+    .contact-card a:hover { color: var(--gold); }
+
+    /* FOOTER */
+    footer { background: #080f1e; text-align: center; padding: 30px; font-size: .8rem; color: rgba(255,255,255,.35); letter-spacing: .04em; }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--charcoal); color: #fff; padding: 12px 24px; border-radius: 8px; font-size: .88rem; z-index: 99999; transition: transform .35s cubic-bezier(.34,1.56,.64,1); box-shadow: 0 8px 28px rgba(0,0,0,.3); }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+    @media(max-width:768px){
+      .nav-links a { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .lesson-body, .quiz-box { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a class="logo-mark" href="#hero">SL<span>I</span></a>
+  <div class="nav-links">
+    <a href="#hero"    data-en="Home"    data-fr="Accueil">Home</a>
+    <a href="#about"   data-en="About"   data-fr="À Propos">About</a>
+    <a href="#course"  data-en="Course"  data-fr="Cours">Course</a>
+    <a href="#pricing" data-en="Enroll"  data-fr="S'inscrire">Enroll</a>
+    <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
+    <button class="btn-lang" id="langBtn" onclick="toggleLang()">FR</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-en="10-Module Transformation Pathway" data-fr="Parcours de Transformation en 10 Modules">10-Module Transformation Pathway</div>
+    <h1 data-en="Master the Art of <em>Leading</em> by Serving" data-fr="Maîtrisez l'Art de <em>Diriger</em> en Servant">Master the Art of <em>Leading</em> by Serving</h1>
+    <p data-en="A transformational, Christ-centered journey designed to equip leaders with biblical principles, emotional maturity, and lasting kingdom influence."
+       data-fr="Un voyage transformationnel centré sur Christ, pour équiper les leaders de principes bibliques et d'une maturité émotionnelle.">
+      A transformational, Christ-centered journey designed to equip leaders with biblical principles, emotional maturity, and lasting kingdom influence.
+    </p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn btn-gold" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+      <a href="#about"   class="btn btn-ghost" data-en="Discover More" data-fr="En savoir plus">Discover More</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">10</div><div class="stat-label" data-en="Modules" data-fr="Modules">Modules</div></div>
+  <div class="stat"><div class="stat-num">80%</div><div class="stat-label" data-en="Pass Rate Required" data-fr="Taux minimum requis">Pass Rate Required</div></div>
+  <div class="stat"><div class="stat-num">2</div><div class="stat-label" data-en="Languages" data-fr="Langues">Languages</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label" data-en="Biblical Foundation" data-fr="Fondement Biblique">Biblical Foundation</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-label" data-en="Our Foundation" data-fr="Notre Fondation">Our Foundation</p>
+      <h2 class="section-title" data-en="Rooted in Scripture,<br>Built for Impact" data-fr="Ancré dans l'Écriture,<br>Construit pour l'Impact">Rooted in Scripture,<br>Built for Impact</h2>
+      <p data-en="The Servant Leadership Institute exists to raise a generation of leaders who don't climb over others—but lift others as they rise. Every module is crafted to transform not just your leadership skills, but your heart posture."
+         data-fr="L'Institut de Leadership Serviteur existe pour former une génération de leaders qui ne piétinent pas les autres, mais les élèvent. Chaque module est conçu pour transformer non seulement vos compétences en leadership, mais aussi la posture de votre cœur.">
+         The Servant Leadership Institute exists to raise a generation of leaders who don't climb over others—but lift others as they rise. Every module is crafted to transform not just your leadership skills, but your heart posture.
+      </p>
+      <p data-en="Led by Lukong Chrysantus, this pathway blends rigorous biblical scholarship with practical leadership tools, delivered in both English and French."
+         data-fr="Dirigé par Lukong Chrysantus, ce parcours allie une solide étude biblique à des outils pratiques de leadership, disponibles en anglais et en français.">
+         Led by Lukong Chrysantus, this pathway blends rigorous biblical scholarship with practical leadership tools, delivered in both English and French.
+      </p>
+      <div class="pillar-list">
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div class="pillar-text"><strong data-en="Biblical Integrity" data-fr="Intégrité Biblique">Biblical Integrity</strong><span data-en="Every principle grounded in Scripture" data-fr="Chaque principe ancré dans l'Écriture">Every principle grounded in Scripture</span></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="pillar-text"><strong data-en="Community Impact" data-fr="Impact Communautaire">Community Impact</strong><span data-en="Train to transform institutions around you" data-fr="Formez-vous pour transformer les institutions">Train to transform institutions around you</span></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3"/></svg></div>
+          <div class="pillar-text"><strong data-en="Certified Excellence" data-fr="Excellence Certifiée">Certified Excellence</strong><span data-en="Earn a verifiable digital certificate" data-fr="Obtenez un certificat numérique vérifiable">Earn a verifiable digital certificate</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-card-col">
+      <div class="val-card">
+        <h3 data-en="Mission" data-fr="Mission">Mission</h3>
+        <p data-en="To raise a generation of leaders who model Christ through stewardship, humility, and marketplace excellence." data-fr="Former une génération de leaders qui modèlent le Christ par l'intendance, l'humilité et l'excellence dans la société.">To raise a generation of leaders who model Christ through stewardship, humility, and marketplace excellence.</p>
+      </div>
+      <div class="val-card">
+        <h3 data-en="Vision" data-fr="Vision">Vision</h3>
+        <p data-en="Transforming institutions across Africa and beyond through the enduring power of servant leadership." data-fr="Transformer les institutions à travers l'Afrique et au-delà grâce à la puissance durable du leadership serviteur.">Transforming institutions across Africa and beyond through the enduring power of servant leadership.</p>
+      </div>
+      <div class="val-card">
+        <h3 data-en="Core Value" data-fr="Valeur Fondamentale">Core Value</h3>
+        <p data-en="Authentic growth, scriptural integrity, and practical influence—in the home, the church, and the marketplace." data-fr="Croissance authentique, intégrité scripturaire et influence pratique—dans la maison, l'église et la société.">Authentic growth, scriptural integrity, and practical influence—in the home, the church, and the marketplace.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE OVERVIEW -->
+<section id="course">
+  <p class="section-label" data-en="The Pathway" data-fr="Le Parcours">The Pathway</p>
+  <h2 class="section-title" data-en="10 Modules. One Transformation." data-fr="10 Modules. Une Transformation.">10 Modules. One Transformation.</h2>
+  <p class="section-sub" data-en="Progress sequentially through each module. Pass the quiz with 80% or more to unlock the next." data-fr="Progressez séquentiellement à travers chaque module. Réussissez le quiz à 80% pour débloquer le suivant.">Progress sequentially through each module. Pass the quiz with 80% or more to unlock the next.</p>
+  <div class="modules-grid">
+    <div class="mod-card"><div class="mod-num">Module 01</div><h3 data-en="The Kingdom Model of Servant Leadership" data-fr="Le Modèle du Royaume du Leadership Serviteur">The Kingdom Model of Servant Leadership</h3><p data-en="Discover the upside-down logic of Christ's leadership paradigm." data-fr="Découvrez la logique inversée du paradigme de leadership du Christ.">Discover the upside-down logic of Christ's leadership paradigm.</p></div>
+    <div class="mod-card"><div class="mod-num">Module 02</div><h3 data-en="Leadership Identity & Calling" data-fr="Identité et Vocation du Leader">Leadership Identity & Calling</h3><p data-en="Understand who you are before understanding what you do." data-fr="Comprenez qui vous êtes avant de comprendre ce que vous faites.">Understand who you are before understanding what you do.</p></div>
+    <div class="mod-card"><div class="mod-num">Module 03</div><h3 data-en="Biblical Foundations of Authority" data-fr="Fondements Bibliques de l'Autorité">Biblical Foundations of Authority</h3><p data-en="Authority derived from service, not position." data-fr="L'autorité dérivée du service, non de la position.">Authority derived from service, not position.</p></div>
+    <div class="mod-card"><div class="mod-num">Module 04</div><h3 data-en="Heart & Character Formation" data-fr="Formation du Cœur et du Caractère">Heart & Character Formation</h3><p data-en="The inner life determines the outer impact." data-fr="La vie intérieure détermine l'impact extérieur.">The inner life determines the outer impact.</p></div>
+    <div class="mod-card"><div class="mod-num">Module 05</div><h3 data-en="Renewing the Mind for Leadership" data-fr="Renouveler l'Esprit pour le Leadership">Renewing the Mind for Leadership</h3><p data-en="Mindset transformation that sustains kingdom influence." data-fr="Transformation de l'état d'esprit pour une influence durable.">Mindset transformation that sustains kingdom influence.</p></div>
+    <div class="mod-card"><div class="mod-num">Module 06</div><h3 data-en="Healing, Wholeness & Emotional Maturity" data-fr="Guérison, Plénitude et Maturité Émotionnelle">Healing, Wholeness & Emotional Maturity</h3><p data-en="Whole leaders produce whole communities." data-fr="Des leaders entiers produisent des communautés entières.">Whole leaders produce whole communities.</p></div>
+    <div class="mod-card"><div class="mod-num">Module 07</div><h3 data-en="Stewardship of Resources & Influence" data-fr="Intendance des Ressources et de l'Influence">Stewardship of Resources & Influence</h3><p data-en="Faithful management as an act of worship." data-fr="La gestion fidèle comme acte d'adoration.">Faithful management as an act of worship.</p></div>
+    <div class="mod-card"><div class="mod-num">Module 08</div><h3 data-en="Divine Alignment & Purpose" data-fr="Alignement Divin et But">Divine Alignment & Purpose</h3><p data-en="Leading in sync with heaven's agenda." data-fr="Diriger en harmonie avec l'agenda du ciel.">Leading in sync with heaven's agenda.</p></div>
+    <div class="mod-card"><div class="mod-num">Module 09</div><h3 data-en="Influence Through Values & Integrity" data-fr="Influence par les Valeurs et l'Intégrité">Influence Through Values & Integrity</h3><p data-en="Lasting influence is built on character, not charisma." data-fr="L'influence durable repose sur le caractère, non le charisme.">Lasting influence is built on character, not charisma.</p></div>
+    <div class="mod-card"><div class="mod-num">Module 10</div><h3 data-en="Excellence, Multiplication & Legacy" data-fr="Excellence, Multiplication et Héritage">Excellence, Multiplication & Legacy</h3><p data-en="Finishing well and raising the next generation." data-fr="Bien terminer et former la prochaine génération.">Finishing well and raising the next generation.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <p class="section-label" data-en="Investment" data-fr="Investissement">Investment</p>
+  <h2 class="section-title" style="text-align:center;" data-en="Choose Your Enrollment" data-fr="Choisissez Votre Inscription">Choose Your Enrollment</h2>
+  <div class="pricing-wrap">
+    <div class="price-card">
+      <p class="price-label" data-en="Cameroonian Students" data-fr="Étudiants Camerounais">Cameroonian Students</p>
+      <div class="price-amount">50,000 <span style="font-size:1.4rem;color:var(--mid);">FCFA</span></div>
+      <p class="price-sub" data-en="One-time payment via Mobile Money" data-fr="Paiement unique via Mobile Money">One-time payment via Mobile Money</p>
+      <div class="payment-detail">
+        <strong data-en="Payment Details" data-fr="Détails de Paiement">Payment Details</strong>
+        📱 MTN Mobile Money: <b>651 627 357</b><br>
+        📱 Orange Money: <b>694 901 393</b>
+      </div>
+      <ul class="price-features">
+        <li data-en="Full access to all 10 modules" data-fr="Accès complet aux 10 modules">Full access to all 10 modules</li>
+        <li data-en="Bilingual content (EN/FR)" data-fr="Contenu bilingue (EN/FR)">Bilingual content (EN/FR)</li>
+        <li data-en="Module quizzes & progress tracking" data-fr="Quiz et suivi de progression">Module quizzes & progress tracking</li>
+        <li data-en="Digital certificate upon completion" data-fr="Certificat numérique à la fin">Digital certificate upon completion</li>
+      </ul>
+      <button class="btn btn-gold btn-full" onclick="showAuth('CM')" data-en="Enroll — Cameroonian" data-fr="S'inscrire — Camerounais">Enroll — Cameroonian</button>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge" data-en="Global" data-fr="Mondial">Global</div>
+      <p class="price-label" data-en="International Students" data-fr="Étudiants Internationaux">International Students</p>
+      <div class="price-amount">$150 <span style="font-size:1.4rem;color:var(--mid);">USD</span></div>
+      <p class="price-sub" data-en="Secure payment — worldwide access" data-fr="Paiement sécurisé — accès mondial">Secure payment — worldwide access</p>
+      <div class="payment-detail">
+        <strong data-en="Payment Details" data-fr="Détails de Paiement">Payment Details</strong>
+        📧 <span data-en="Contact coordinator for payment link" data-fr="Contactez le coordinateur pour le lien">Contact coordinator for payment link</span><br>
+        💬 WhatsApp: <b>+237 671 187 375</b>
+      </div>
+      <ul class="price-features">
+        <li data-en="Full access to all 10 modules" data-fr="Accès complet aux 10 modules">Full access to all 10 modules</li>
+        <li data-en="Bilingual content (EN/FR)" data-fr="Contenu bilingue (EN/FR)">Bilingual content (EN/FR)</li>
+        <li data-en="Module quizzes & progress tracking" data-fr="Quiz et suivi de progression">Module quizzes & progress tracking</li>
+        <li data-en="Digital certificate upon completion" data-fr="Certificat numérique à la fin">Digital certificate upon completion</li>
+      </ul>
+      <button class="btn btn-gold btn-full" onclick="showAuth('INT')" data-en="Enroll — International" data-fr="S'inscrire — International">Enroll — International</button>
+    </div>
+  </div>
+</section>
+
+<!-- AUTH SECTION -->
+<section id="auth-section" class="hidden">
+  <div class="auth-box">
+    <h2 id="auth-title" data-en="Create Account" data-fr="Créer un Compte">Create Account</h2>
+    <p id="auth-subtitle" data-en="Join the Servant Leadership pathway today." data-fr="Rejoignez le parcours de Leadership Serviteur aujourd'hui.">Join the Servant Leadership pathway today.</p>
+    <div id="register-form">
+      <div class="form-group">
+        <label data-en="Full Name" data-fr="Nom Complet">Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your full name" required/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label data-en="Password" data-fr="Mot de passe">Password</label>
+        <input type="password" id="reg-pass" placeholder="Choose a secure password" required/>
+      </div>
+      <div class="form-group">
+        <label data-en="Payment Reference Code" data-fr="Code de Référence de Paiement">Payment Reference Code</label>
+        <input type="text" id="pay-ref" placeholder="e.g. MOMO-ABC12345" required/>
+      </div>
+      <div class="auth-note" id="auth-note">
+        ⚠️ <span data-en="Enter the reference code you received after your Mobile Money or bank transfer payment." data-fr="Saisissez le code de référence reçu après votre paiement Mobile Money ou virement.">Enter the reference code you received after your Mobile Money or bank transfer payment.</span>
+      </div>
+      <button class="btn btn-gold btn-full" onclick="doRegister()" data-en="Create Account & Start" data-fr="Créer un compte et commencer">Create Account & Start</button>
+      <div class="auth-link"><a href="#" onclick="switchToLogin(event)" data-en="Already have an account? Log in" data-fr="Déjà un compte ? Connexion">Already have an account? Log in</a></div>
+    </div>
+    <div id="login-form" class="hidden">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label data-en="Password" data-fr="Mot de passe">Password</label>
+        <input type="password" id="login-pass" placeholder="Your password"/>
+      </div>
+      <button class="btn btn-gold btn-full" onclick="doLogin()" data-en="Log In" data-fr="Se Connecter">Log In</button>
+      <div class="auth-link"><a href="#" onclick="switchToRegister(event)" data-en="New here? Create account" data-fr="Nouveau ici ? Créer un compte">New here? Create account</a></div>
+    </div>
+  </div>
+  <button class="auth-back" onclick="backToSite()">← <span data-en="Back to site" data-fr="Retour au site">Back to site</span></button>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+  <div class="dash-header">
+    <div>
+      <p class="section-label" data-en="Your Learning Journey" data-fr="Votre Parcours d'Apprentissage">Your Learning Journey</p>
+      <div class="dash-welcome" id="welcome-msg"></div>
+      <div style="margin-top: 12px; min-width: 280px;">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar" style="width:0%"></div></div>
+        <div class="progress-label" id="progress-label"></div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="doLogout()" data-en="Log Out" data-fr="Se Déconnecter">Log Out</button>
+  </div>
+
+  <div id="module-list"></div>
+
+  <div id="course-content">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="backToDashboard()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        <span data-en="Back to Dashboard" data-fr="Retour au Tableau de Bord">Back to Dashboard</span>
+      </button>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="verse-box" id="verse-box" style="display:none;"></div>
+    <div class="quiz-box" id="quiz-box" style="display:none;">
+      <h3 data-en="Module Quiz" data-fr="Quiz du Module">Module Quiz</h3>
+      <div id="quiz-result-box" style="display:none;"></div>
+      <div id="quiz-questions"></div>
+      <button class="btn btn-gold" id="quiz-submit-btn" onclick="submitQuiz()" data-en="Submit Answers" data-fr="Soumettre les Réponses" style="margin-top:20px;">Submit Answers</button>
+      <button class="btn btn-ghost" id="quiz-retry-btn" onclick="retryQuiz()" data-en="Retry Quiz" data-fr="Recommencer le Quiz" style="display:none;margin-top:10px;color:var(--navy);border-color:var(--navy);">Retry Quiz</button>
+    </div>
+  </div>
+
+  <div id="cert-section" class="hidden">
+    <h2 data-en="🎉 Pathway Complete!" data-fr="🎉 Parcours Terminé !">🎉 Pathway Complete!</h2>
+    <p data-en="You have completed all 10 modules of the Servant Leadership Transformation Pathway." data-fr="Vous avez terminé les 10 modules du Parcours de Transformation en Leadership Serviteur.">You have completed all 10 modules of the Servant Leadership Transformation Pathway.</p>
+    <canvas id="certificate-canvas" width="900" height="640"></canvas><br>
+    <button onclick="downloadCert()" class="btn btn-gold" style="margin-top:20px;" data-en="Download Certificate (PNG)" data-fr="Télécharger le Certificat (PNG)">Download Certificate (PNG)</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label" data-en="Get In Touch" data-fr="Nous Contacter">Get In Touch</p>
+  <h2 class="section-title" data-en="Contact the Coordinator" data-fr="Contacter le Coordinateur">Contact the Coordinator</h2>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>Lukong Chrysantus</h3>
+      <p data-en="Program Coordinator" data-fr="Coordinateur du Programme">Program Coordinator</p>
+      <p>📧 <a href="mailto:lukongchrysantus7@gmail.com">lukongchrysantus7@gmail.com</a></p>
+    </div>
+    <div class="contact-card">
+      <h3 data-en="Phone & WhatsApp" data-fr="Téléphone et WhatsApp">Phone & WhatsApp</h3>
+      <p>📞 <a href="tel:+237651627357">+237 651 627 357</a></p>
+      <p>💬 WhatsApp: <a href="https://wa.me/237671187375">+237 671 187 375</a></p>
+    </div>
+    <div class="contact-card">
+      <h3 data-en="Enrollment Questions" data-fr="Questions d'Inscription">Enrollment Questions</h3>
+      <p data-en="Reach out via WhatsApp for the fastest response on payment and access." data-fr="Contactez-nous via WhatsApp pour une réponse rapide sur le paiement et l'accès.">Reach out via WhatsApp for the fastest response on payment and access.</p>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2024 Servant Leadership Institute. All Rights Reserved.</footer>
+
+<script>
+// ============================================================
+// COURSE DATA
+// ============================================================
+const courseData = [
+  {
+    id: 1,
+    title: { en: "The Kingdom Model of Servant Leadership", fr: "Le Modèle du Royaume du Leadership Serviteur" },
+    hook: { en: "What if the secret to reaching the top of your field was actually learning how to go to the bottom? In a world obsessed with power and titles, Jesus introduced a radical, upside-down kingdom logic: the greatest among you must be your servant.", fr: "Et si le secret pour atteindre le sommet était d'apprendre à descendre ? Jésus a introduit une logique radicale : le plus grand parmi vous doit être votre serviteur." },
+    lesson: { en: `<h3>The Essence of the Kingdom Model</h3><p>Servant leadership is not a management technique — it is a posture of the heart. To understand the Kingdom Model, we must look at Christ's own definition in Mark 10:42-45. Leadership in the world is about 'lording it over' others. But in the Kingdom, leadership is defined by stewardship and sacrifice.</p><h4>Key Pillars of Kingdom Leadership</h4><ul><li><b>Humility:</b> Recognizing that your gifts and talents are entrusted to you by God for the benefit of others.</li><li><b>Service:</b> Consistently prioritizing the growth, wellbeing, and success of those you lead.</li><li><b>Vision:</b> Directing people toward a divine purpose rather than a personal agenda.</li></ul><p>The transformation begins when a leader stops asking "What can my team do for me?" and starts asking "What can I do for my team to help them fulfill their God-given destiny?"</p><blockquote>"Leadership is not about being in charge. It is about taking care of those in your charge." — Simon Sinek</blockquote><h4>Scriptural Insights</h4><p>Philippians 2:3-7 provides the ultimate blueprint. Christ, though in the nature of God, did not consider equality with God something to be grasped — but made himself nothing, taking the very nature of a servant. For the modern leader, this means emptying oneself of pride and ego to make room for divine influence and authentic connection with others.</p><p>The Kingdom model inverts every worldly hierarchy: the servant becomes the leader, weakness becomes strength, and giving becomes the path to receiving. This is not naïve idealism — it is the most durable and effective leadership philosophy the world has ever seen.</p>`, fr: `<h3>L'essence du modèle du Royaume</h3><p>Le leadership serviteur n'est pas une technique de management — c'est une posture du cœur. Le Christ a défini le leadership dans Marc 10:42-45 non comme domination mais comme sacrifice et service. Le plus grand est celui qui sert.</p><p>Pour le leader moderne, cela signifie vider son cœur d'orgueil pour faire place à l'influence divine et à une connexion authentique avec les autres.</p>` },
+    verses: ["Mark 10:45 — For even the Son of Man did not come to be served, but to serve, and to give his life as a ransom for many.", "Philippians 2:3-4 — Do nothing out of selfish ambition or vain conceit. Rather, in humility value others above yourselves, not looking to your own interests but each of you to the interests of others.", "John 13:14-15 — Now that I, your Lord and Teacher, have washed your feet, you also should wash one another's feet. I have set you an example that you should do as I have done for you."],
+    questions: [
+      { q: "What is the primary motive of a Servant Leader?", a: ["Power over others", "Service to others", "Accumulation of wealth", "Achieving a title"], c: 1 },
+      { q: "Which scripture defines Jesus' mission as a servant?", a: ["Genesis 1:1", "Mark 10:45", "Psalm 23:1", "John 1:1"], c: 1 },
+      { q: "Servant leadership is primarily a posture of the:", a: ["Wallet", "Ego", "Heart", "Office"], c: 2 },
+      { q: "According to Philippians 2, what did Christ empty himself of?", a: ["His humanity", "His pride and ego as a model for us", "His divine nature entirely", "His relationships"], c: 1 },
+      { q: "A servant leader asks:", a: ["What can my team do for me?", "How can I get promoted?", "What can I do to help my team fulfill their destiny?", "Who should I remove from my team?"], c: 2 },
+      { q: "In the Kingdom model, authority is derived from:", a: ["Political connections", "Financial power", "Service and sacrifice", "Seniority"], c: 2 },
+      { q: "The Kingdom model of leadership is described as:", a: ["Practical but difficult", "A naïve ideal with no real-world application", "The most durable and effective leadership philosophy", "A modern management invention"], c: 2 },
+      { q: "What does Mark 10:42-45 contrast?", a: ["Rich and poor", "Worldly leadership versus kingdom leadership", "Old and new covenants", "Faith and works"], c: 1 },
+      { q: "John 13:14-15 uses what example to teach servant leadership?", a: ["Feeding the multitude", "Washing disciples' feet", "The Sermon on the Mount", "Healing the blind"], c: 1 },
+      { q: "Humility in servant leadership means:", a: ["Pretending you have no gifts", "Recognizing your talents are entrusted to you to benefit others", "Never speaking boldly", "Avoiding leadership roles"], c: 1 },
+      { q: "Vision in the Kingdom model is directed toward:", a: ["Personal branding", "A divine purpose for others", "Financial returns", "Organizational expansion only"], c: 1 },
+      { q: "The Kingdom hierarchy inverts worldly hierarchies by saying:", a: ["Leaders deserve more privileges", "The servant becomes the leader", "Titles determine influence", "Age determines wisdom"], c: 1 },
+      { q: "Simon Sinek's quote in the lesson emphasizes:", a: ["Being in charge", "Taking care of those in your charge", "Achieving results at any cost", "Building a personal brand"], c: 1 },
+      { q: "Which biblical figure is the ultimate example of servant leadership?", a: ["Moses", "David", "Jesus Christ", "Paul"], c: 2 },
+      { q: "The transformation in a servant leader begins when they:", a: ["Receive a promotion", "Stop asking what others can do for them and start serving", "Finish all their training courses", "Gain financial independence"], c: 1 }
+    ]
+  },
+  {
+    id: 2,
+    title: { en: "Leadership Identity & Calling", fr: "Identité et Vocation du Leader" },
+    hook: { en: "Before you can lead anyone else effectively, you must first answer the most fundamental question: Who are you? Many leaders operate from a fragile, performance-based identity that crumbles the moment opposition or failure arrives.", fr: "Avant de diriger efficacement, vous devez répondre à la question fondamentale : Qui êtes-vous ? Beaucoup de leaders opèrent depuis une identité fragile basée sur la performance." },
+    lesson: { en: `<h3>Rooted Identity, Unshakeable Leadership</h3><p>Identity crises are at the root of most leadership failures. When a leader does not know who they are in God, they are easily threatened by the success of others, manipulated by fear of failure, and driven by the need for external validation.</p><h4>The Identity Triangle</h4><ul><li><b>Who you are:</b> Your identity in Christ — beloved, chosen, called.</li><li><b>What you carry:</b> Your gifts, anointing, and unique assignment.</li><li><b>Where you are going:</b> Your vision — the future God is pulling you toward.</li></ul><p>Ephesians 2:10 declares that we are God's workmanship — literally, His masterpiece — created in Christ Jesus for good works that were prepared in advance. Leadership begins with receiving this truth and building everything else on it.</p><blockquote>"You will never lead well from a place of insecurity. Security is not arrogance — it is resting in the certainty of whose you are." — Lukong Chrysantus</blockquote><h4>Calling vs. Career</h4><p>A career is chosen based on skills and market demand. A calling is given, discovered through prayer, trial, and obedience. Servant leaders understand they have been called — and that calling comes with both a burden and a grace.</p><p>When your identity is secured in God, criticism becomes feedback, failure becomes formation, and opposition becomes the forge in which character is built.</p>`, fr: `<h3>Identité Ancrée, Leadership Inébranlable</h3><p>Les crises d'identité sont à la racine de la plupart des échecs de leadership. Quand un leader ne sait pas qui il est en Dieu, il est facilement menacé par le succès des autres et motivé par la peur de l'échec.</p>` },
+    verses: ["Ephesians 2:10 — For we are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.", "Jeremiah 1:5 — Before I formed you in the womb I knew you, before you were born I set you apart; I appointed you as a prophet to the nations.", "1 Peter 2:9 — But you are a chosen people, a royal priesthood, a holy nation, God's special possession, that you may declare the praises of him who called you out of darkness into his wonderful light."],
+    questions: [
+      { q: "What is the root of most leadership failures according to this module?", a: ["Lack of education", "Identity crises", "Poor time management", "Financial problems"], c: 1 },
+      { q: "Ephesians 2:10 describes us as:", a: ["God's servants", "God's handiwork / masterpiece", "God's students", "God's employees"], c: 1 },
+      { q: "A performance-based identity is dangerous because:", a: ["It drives excellence", "It crumbles under opposition or failure", "It is too humble", "It is spiritually superior"], c: 1 },
+      { q: "The Identity Triangle includes all EXCEPT:", a: ["Who you are", "What you carry", "Where you are going", "How much you earn"], c: 3 },
+      { q: "A calling differs from a career in that:", a: ["A calling pays better", "A career requires more sacrifice", "A calling is given and discovered through obedience", "There is no real difference"], c: 2 },
+      { q: "Security in leadership means:", a: ["Arrogance and self-sufficiency", "Resting in the certainty of whose you are", "Never admitting weakness", "Having all the answers"], c: 1 },
+      { q: "Jeremiah 1:5 reveals that God knew Jeremiah:", a: ["After he was trained", "Before he was born", "When he turned 30", "After he was anointed by a priest"], c: 1 },
+      { q: "When identity is secured in God, criticism becomes:", a: ["An attack to be defended against", "Feedback for growth", "Evidence of failure", "A reason to quit"], c: 1 },
+      { q: "1 Peter 2:9 calls believers:", a: ["Ordinary people with no special role", "A chosen people and royal priesthood", "Workers in a secular marketplace", "Followers with no authority"], c: 1 },
+      { q: "Opposition in the life of a leader with secure identity serves as:", a: ["A reason to step down", "Evidence of God's absence", "A forge in which character is built", "Proof of wrong calling"], c: 2 },
+      { q: "Good works in Ephesians 2:10 were:", a: ["Invented by leaders themselves", "Prepared in advance by God", "Optional for mature believers", "Only for apostles"], c: 1 },
+      { q: "An insecure leader is most likely to:", a: ["Celebrate others' success", "Be threatened by others' success", "Delegate freely", "Listen well"], c: 1 },
+      { q: "The key question every leader must answer first is:", a: ["Where is the organization going?", "Who am I?", "What is my salary?", "Who is my mentor?"], c: 1 },
+      { q: "Failure, to a leader with rooted identity, becomes:", a: ["A terminal event", "A reason to hide", "Formation and growth", "Proof of unworthiness"], c: 2 },
+      { q: "A calling always comes with:", a: ["Immediate success", "A burden and a grace", "Freedom from opposition", "Complete clarity from day one"], c: 1 }
+    ]
+  },
+  {
+    id: 3,
+    title: { en: "Biblical Foundations of Authority", fr: "Fondements Bibliques de l'Autorité" },
+    hook: { en: "Authority is one of the most misunderstood concepts in both the church and the marketplace. Wielded wrongly, it destroys trust and breaks people. Understood biblically, it becomes the force that releases others into their destiny.", fr: "L'autorité est l'un des concepts les plus mal compris dans l'église et sur le marché. Mal utilisée, elle détruit. Bien comprise bibliquement, elle libère les autres dans leur destinée." },
+    lesson: { en: `<h3>Authority That Serves</h3><p>Romans 13:1 declares that all authority is instituted by God — meaning legitimate authority is never self-serving but always points toward a greater purpose. The biblical model of authority is not about control but about stewardship.</p><h4>Three Dimensions of Biblical Authority</h4><ul><li><b>Delegated Authority:</b> You don't own it — it is lent to you by God for a season and a purpose.</li><li><b>Servant Authority:</b> True authority is exercised through influence, not coercion.</li><li><b>Accountable Authority:</b> Every leader will give an account. Hebrews 13:17 reminds leaders they watch over souls.</li></ul><p>Jesus modeled authority that was never coercive. He never forced anyone to follow. He invited, equipped, and released. His authority was evidenced by transformation in others, not by compliance from others.</p><blockquote>"Power is taking — authority is being given. The servant leader earns authority through demonstrated trustworthiness." — Lukong Chrysantus</blockquote><h4>The Danger of Misused Authority</h4><p>When leaders confuse authority with control, they become taskmasters rather than shepherds. Ezekiel 34 is a devastating indictment of leaders who fed themselves rather than their flocks. The antidote is regular self-examination: Am I using my influence to build people up, or to serve my own comfort?</p>`, fr: `<h3>L'Autorité qui Sert</h3><p>Romains 13:1 déclare que toute autorité vient de Dieu. L'autorité biblique n'est pas un contrôle mais une intendance. Elle s'exerce par l'influence, non par la contrainte.</p>` },
+    verses: ["Romans 13:1 — Let everyone be subject to the governing authorities, for there is no authority except that which God has established.", "Hebrews 13:17 — Have confidence in your leaders and submit to their authority, because they keep watch over you as those who must give an account.", "Ezekiel 34:2 — Woe to you shepherds of Israel who only take care of yourselves! Should not shepherds take care of the flock?"],
+    questions: [
+      { q: "Romans 13:1 states that all authority is:", a: ["Earned through achievement", "Instituted by God", "Granted by human consensus", "Inherited through family"], c: 1 },
+      { q: "Biblical authority is primarily about:", a: ["Control and compliance", "Stewardship and service", "Hierarchy and rank", "Position and title"], c: 1 },
+      { q: "Delegated authority means:", a: ["You own it permanently", "It is borrowed from God for a purpose", "It comes from your employer", "It increases with your salary"], c: 1 },
+      { q: "Jesus modeled authority that was:", a: ["Coercive and demanding", "Never coercive — he invited and released", "Based on fear", "Reserved for the twelve only"], c: 1 },
+      { q: "Hebrews 13:17 reminds leaders they must:", a: ["Always agree with followers", "Give an account for those in their care", "Avoid any kind of accountability", "Follow the will of the majority"], c: 1 },
+      { q: "Ezekiel 34 indicts leaders who:", a: ["Discipled too many people", "Fed themselves rather than their flocks", "Were too generous", "Spent too much time in prayer"], c: 1 },
+      { q: "Servant authority is exercised through:", a: ["Coercion and threats", "Policies and punishment", "Influence and trustworthiness", "Position and rank"], c: 2 },
+      { q: "The danger of misusing authority leads to becoming:", a: ["A shepherd", "A taskmaster", "A mentor", "A servant"], c: 1 },
+      { q: "Jesus evidenced His authority through:", a: ["Compliance from others", "Transformation in others", "Military power", "Political influence"], c: 1 },
+      { q: "Power 'takes' while authority is:", a: ["Demanded", "Purchased", "Given through trustworthiness", "Inherited"], c: 2 },
+      { q: "A leader with accountable authority regularly asks:", a: ["How can I earn more?", "Am I building people up or serving my own comfort?", "Who is threatening my position?", "When can I retire?"], c: 1 },
+      { q: "The antidote to misused authority is:", a: ["More rules", "Regular self-examination", "Reducing team size", "Avoiding feedback"], c: 1 },
+      { q: "Biblical authority always points toward:", a: ["Personal gain", "A greater divine purpose", "Organizational growth metrics", "Comfort and security"], c: 1 },
+      { q: "Who never forced anyone to follow him?", a: ["Moses", "David", "Jesus", "Paul"], c: 2 },
+      { q: "A key characteristic of accountable authority is:", a: ["Anonymous decision making", "Willingness to give an account", "Avoiding transparency", "Centralizing all decisions"], c: 1 }
+    ]
+  },
+  {
+    id: 4,
+    title: { en: "Heart & Character Formation", fr: "Formation du Cœur et du Caractère" },
+    hook: { en: "The greatest leadership crisis of our time is not a skills crisis — it is a character crisis. Organizations crumble, ministries collapse, and families fracture not because leaders lacked competence, but because they lacked character.", fr: "La plus grande crise de leadership de notre temps n'est pas une crise de compétences, c'est une crise de caractère. Les organisations s'effondrent non pas par manque de compétence, mais par manque de caractère." },
+    lesson: { en: `<h3>The Interior Life Determines Exterior Impact</h3><p>Proverbs 4:23 commands us to guard our hearts above all else, for everything we do flows from it. The heart is the command center of leadership. What lives in the heart will eventually come out in decisions, words, and culture.</p><h4>Seven Marks of a Leader of Character</h4><ul><li><b>Integrity:</b> The same in public as in private.</li><li><b>Courage:</b> Willing to make hard decisions for the right reasons.</li><li><b>Compassion:</b> Genuinely moved by the needs of those around them.</li><li><b>Patience:</b> Able to hold vision in seasons of slow growth.</li><li><b>Honesty:</b> Commits to truth-telling even at personal cost.</li><li><b>Consistency:</b> Reliable over time, not just in performance moments.</li><li><b>Accountability:</b> Welcomes correction rather than avoiding it.</li></ul><blockquote>"Character is doing the right thing when nobody is watching." — J.C. Watts</blockquote><h4>Character Development Process</h4><p>Character is not an event — it is a process. It is forged through difficulty, refined through failure, and confirmed through faithfulness in small things (Luke 16:10). The leader who stewards the Monday morning meetings with the same excellence they bring to the Sunday platform is a leader of character.</p>`, fr: `<h3>La Vie Intérieure Détermine l'Impact Extérieur</h3><p>Proverbes 4:23 nous ordonne de garder notre cœur par-dessus tout, car de lui découlent les sources de la vie. Le cœur est le centre de commandement du leadership.</p>` },
+    verses: ["Proverbs 4:23 — Above all else, guard your heart, for everything you do flows from it.", "Luke 16:10 — Whoever can be trusted with very little can also be trusted with much.", "Titus 1:7-8 — Since an overseer manages God's household, he must be blameless—not overbearing, not quick-tempered, not given to drunkenness, not violent, not pursuing dishonest gain. Rather, he must be hospitable, one who loves what is good, who is self-controlled, upright, holy and disciplined."],
+    questions: [
+      { q: "According to Proverbs 4:23, we should guard the heart because:", a: ["It pumps blood through the body", "Everything we do flows from it", "It is easily broken by others", "It controls our emotions only"], c: 1 },
+      { q: "The greatest leadership crisis today is described as:", a: ["A skills crisis", "A financial crisis", "A character crisis", "A vision crisis"], c: 2 },
+      { q: "Integrity is defined in this module as:", a: ["Being strong in public only", "Being the same in public and in private", "Having perfect knowledge", "Never making mistakes"], c: 1 },
+      { q: "Luke 16:10 connects faithfulness in small things to:", a: ["Being given more responsibility", "Receiving a pay raise", "Being promoted quickly", "Public recognition"], c: 0 },
+      { q: "Character is:", a: ["An event that happens at salvation", "Built in seminars and conferences", "A process forged through difficulty and faithfulness", "Determined primarily by genetics"], c: 2 },
+      { q: "Which of the Seven Marks means 'willing to make hard decisions for the right reasons'?", a: ["Integrity", "Compassion", "Courage", "Consistency"], c: 2 },
+      { q: "A leader of character is:", a: ["Perfect in all areas", "The same in private as in public", "Only accountable to senior leadership", "Free from failure"], c: 1 },
+      { q: "Accountability in a character-driven leader means:", a: ["Welcoming correction", "Avoiding transparency", "Delegating difficult conversations", "Surrounding yourself with yes-people"], c: 0 },
+      { q: "Titus 1:7-8 describes the character requirement for a leader as:", a: ["Being highly educated", "Being blameless, self-controlled, and disciplined", "Having a large network", "Being liked by everyone"], c: 1 },
+      { q: "The leader who brings the same excellence to Monday meetings as to Sunday platforms demonstrates:", a: ["Burnout", "Perfectionism", "Character", "Workaholism"], c: 2 },
+      { q: "'Character is doing the right thing when nobody is watching' was said by:", a: ["Simon Sinek", "J.C. Watts", "John Maxwell", "C.S. Lewis"], c: 1 },
+      { q: "Compassion in a leader means:", a: ["Emotional weakness", "Being genuinely moved by others' needs", "Avoiding difficult conversations", "Never saying no"], c: 1 },
+      { q: "The heart is described in this module as:", a: ["Secondary to the mind", "The command center of leadership", "Less important than skills", "Only relevant in private life"], c: 1 },
+      { q: "Patience as a character quality means:", a: ["Passive acceptance of any situation", "Being able to hold vision in seasons of slow growth", "Never feeling frustrated", "Avoiding urgency entirely"], c: 1 },
+      { q: "Character collapse in organizations is most often due to:", a: ["Lack of funding", "Lack of strategy", "Lack of character in leadership", "Lack of talent"], c: 2 }
+    ]
+  },
+  {
+    id: 5,
+    title: { en: "Renewing the Mind for Leadership", fr: "Renouveler l'Esprit pour le Leadership" },
+    hook: { en: "Your leadership ceiling is not determined by your IQ, your connections, or your resources. It is determined by the quality and health of your thinking. Leaders lead at the level of their mental models.", fr: "Votre plafond de leadership n'est pas déterminé par votre QI ou vos ressources, mais par la qualité et la santé de votre pensée. Les leaders dirigent au niveau de leurs modèles mentaux." },
+    lesson: { en: `<h3>The Battlefield of Leadership</h3><p>Romans 12:2 does not say "be conformed to this world" — it says "be transformed by the renewing of your mind." This is not merely spiritual instruction; it is the most practical leadership directive in Scripture. Every leadership failure begins as a thought failure.</p><h4>Five Mental Models to Adopt</h4><ul><li><b>Abundance thinking:</b> There is enough for everyone; collaboration beats competition.</li><li><b>Growth mindset:</b> Failure is information, not identity.</li><li><b>Kingdom perspective:</b> Every problem is an opportunity to reveal God's solution.</li><li><b>Long-term thinking:</b> Today's sacrifice is tomorrow's harvest.</li><li><b>Relational intelligence:</b> Every person has a story that deserves honor.</li></ul><blockquote>"As a man thinks in his heart, so is he." — Proverbs 23:7</blockquote><h4>Renewing in Practice</h4><p>Mindset renewal requires intentional inputs. What you consistently feed your mind determines the quality of your decisions. Philippians 4:8 gives us the filter: focus on things that are true, noble, right, pure, lovely, and admirable. This is not escapism — it is mental hygiene that sustains leadership effectiveness over decades, not just months.</p>`, fr: `<h3>Le Champ de Bataille du Leadership</h3><p>Romains 12:2 dit d'être transformé par le renouvellement de votre esprit. Chaque échec de leadership commence comme un échec de la pensée. Les leaders dirigent au niveau de leur vie mentale.</p>` },
+    verses: ["Romans 12:2 — Do not conform to the pattern of this world, but be transformed by the renewing of your mind.", "Proverbs 23:7 — As a man thinks in his heart, so is he.", "Philippians 4:8 — Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, whatever is pure, whatever is lovely, whatever is admirable — think about such things."],
+    questions: [
+      { q: "Romans 12:2 commands believers to be transformed by:", a: ["Following rules", "Renewing the mind", "Attending church more", "Reading more books"], c: 1 },
+      { q: "A leader's ceiling is ultimately determined by:", a: ["Their connections", "Their IQ", "The quality and health of their thinking", "The size of their budget"], c: 2 },
+      { q: "Abundance thinking means:", a: ["Having large amounts of money", "Believing there is enough for everyone — collaboration over competition", "Avoiding scarcity in budgeting", "Never counting costs"], c: 1 },
+      { q: "A growth mindset treats failure as:", a: ["Identity", "Evidence of unworthiness", "Information and growth opportunity", "A reason to quit"], c: 2 },
+      { q: "Proverbs 23:7 says that as a man thinks:", a: ["So he prays", "So he leads others", "So he is", "So he earns"], c: 2 },
+      { q: "Every leadership failure begins as:", a: ["A financial failure", "A relationship failure", "A thought failure", "A structural failure"], c: 2 },
+      { q: "The Kingdom perspective mental model means:", a: ["Every problem is an opportunity to reveal God's solution", "Leaders should avoid difficult problems", "Spiritual leaders don't face real-world challenges", "Prayer replaces strategy"], c: 0 },
+      { q: "Mindset renewal requires:", a: ["Passive waiting", "Intentional, consistent quality inputs", "Natural personality traits", "Formal education only"], c: 1 },
+      { q: "Philippians 4:8 instructs us to focus on things that are true, noble, right, pure, lovely, and:", a: ["Popular", "Profitable", "Admirable", "Ancient"], c: 2 },
+      { q: "Long-term thinking means understanding that:", a: ["Quick results are always the best strategy", "Today's sacrifice is tomorrow's harvest", "Legacy doesn't matter", "Present comfort is the priority"], c: 1 },
+      { q: "Relational intelligence involves:", a: ["Memorizing people's names only", "Understanding that every person has a story that deserves honor", "Keeping professional distance", "Focusing on high performers only"], c: 1 },
+      { q: "Mental renewal is described as not merely spiritual instruction, but:", a: ["An optional spiritual discipline", "The most practical leadership directive in Scripture", "A secondary concern after skills", "Reserved for mature believers only"], c: 1 },
+      { q: "What we consistently feed the mind determines:", a: ["Our personality type", "The quality of our decisions", "Our spiritual gifts", "Our emotional type"], c: 1 },
+      { q: "Philippians 4:8's filter for the mind is described as:", a: ["Escapism", "Mental hygiene that sustains leadership over decades", "A daily devotional practice only", "A personality test"], c: 1 },
+      { q: "Which mental model says leaders should not see problems as threats but as opportunities?", a: ["Growth mindset", "Abundance thinking", "Kingdom perspective", "Long-term thinking"], c: 2 }
+    ]
+  },
+  {
+    id: 6,
+    title: { en: "Healing, Wholeness & Emotional Maturity", fr: "Guérison, Plénitude et Maturité Émotionnelle" },
+    hook: { en: "Broken leaders break people. Wounded leaders wound their teams. The most dangerous leader in any room is not the angry one, the incompetent one, or the untrained one — it is the unhealed one.", fr: "Les leaders blessés blessent leurs équipes. Le leader le plus dangereux n'est pas le plus en colère ou le moins compétent — c'est celui qui n'est pas guéri." },
+    lesson: { en: `<h3>The Healed Leader Heals Others</h3><p>Emotional maturity is the capacity to regulate your emotions in a way that serves the people around you, not at their expense. Many leaders manage by their moods — the team walks on eggshells, afraid of triggering a reaction. This is not leadership; it is emotional tyranny.</p><h4>Signs of Emotional Immaturity in Leadership</h4><ul><li>Reacting disproportionately to small setbacks.</li><li>Inability to receive feedback without becoming defensive.</li><li>Making decisions from a place of hurt or fear.</li><li>Using silence or absence as punishment.</li><li>Requiring excessive affirmation to feel secure.</li></ul><h4>The Path to Wholeness</h4><p>Psalm 23 describes God as the shepherd who leads his flock beside still waters and restores their soul. The Hebrew word for 'restore' (shub) means to return to its original state. God's desire is to bring every leader back to their original design — whole, free, and fruitful.</p><blockquote>"You cannot give what you don't have. Whole leaders produce whole communities." — Lukong Chrysantus</blockquote><p>Wholeness is not the absence of wounds — it is the presence of healing. A leader can carry scars and still lead with extraordinary grace, precisely because their scars have become the source of their empathy and depth.</p>`, fr: `<h3>Le Leader Guéri Guérit les Autres</h3><p>La maturité émotionnelle est la capacité à réguler ses émotions au service des autres. Beaucoup de leaders gèrent avec leurs humeurs — l'équipe marche sur des œufs. Ce n'est pas du leadership, c'est de la tyrannie émotionnelle.</p>` },
+    verses: ["Psalm 23:2-3 — He makes me lie down in green pastures, he leads me beside quiet waters, he refreshes my soul.", "Matthew 5:4 — Blessed are those who mourn, for they will be comforted.", "2 Corinthians 1:4 — Who comforts us in all our troubles, so that we can comfort those in any trouble with the comfort we ourselves receive from God."],
+    questions: [
+      { q: "The most dangerous leader is described as:", a: ["The angry one", "The incompetent one", "The unhealed one", "The untrained one"], c: 2 },
+      { q: "Emotional maturity is defined as:", a: ["Never feeling negative emotions", "Suppressing all emotional responses", "Regulating emotions to serve others, not at their expense", "Always being calm regardless of context"], c: 2 },
+      { q: "Managing by moods creates what environment in a team?", a: ["Psychological safety", "Innovation", "Walking on eggshells", "Trust"], c: 2 },
+      { q: "Which is NOT listed as a sign of emotional immaturity?", a: ["Reacting disproportionately", "Inability to receive feedback", "Requiring excessive affirmation", "Celebrating the team publicly"], c: 3 },
+      { q: "The Hebrew word 'shub' in Psalm 23 means:", a: ["To grow forward", "To return to original state", "To move on from the past", "To forget past pain"], c: 1 },
+      { q: "2 Corinthians 1:4 says God comforts us so that we can:", a: ["Avoid suffering in the future", "Comfort others with the same comfort we received", "Prove our strength to others", "Share our success stories"], c: 1 },
+      { q: "Wholeness is defined as:", a: ["Absence of wounds", "Presence of healing", "Emotional perfection", "Freedom from all pain"], c: 1 },
+      { q: "Using silence or absence as punishment is a sign of:", a: ["Healthy conflict management", "Emotional immaturity", "Introversion", "Wisdom"], c: 1 },
+      { q: "Scars in a healed leader become:", a: ["Evidence of weakness", "A source of empathy and depth", "Reasons for insecurity", "Disqualifiers for leadership"], c: 1 },
+      { q: "Psalm 23 describes God as a shepherd who:", a: ["Drives the sheep hard", "Leads beside still waters and restores the soul", "Only cares for the strong sheep", "Gives rules without relationship"], c: 1 },
+      { q: "Making decisions from a place of hurt or fear is:", a: ["Sometimes necessary", "A wise response to pressure", "A sign of emotional immaturity", "Unavoidable in leadership"], c: 2 },
+      { q: "'You cannot give what you don't have' refers to the importance of:", a: ["Financial resources", "A leader's personal wholeness", "Network connections", "Academic credentials"], c: 1 },
+      { q: "Matthew 5:4 promises that those who mourn will be:", a: ["Given strength to endure", "Comforted", "Exalted before others", "Freed immediately from pain"], c: 1 },
+      { q: "Whole leaders are described as producing:", a: ["Larger organizations", "Higher profits", "Whole communities", "Fewer conflicts"], c: 2 },
+      { q: "Requiring excessive affirmation to feel secure is a sign of:", a: ["High standards", "Servant leadership", "Emotional immaturity", "Strong character"], c: 2 }
+    ]
+  },
+  {
+    id: 7,
+    title: { en: "Stewardship of Resources & Influence", fr: "Intendance des Ressources et de l'Influence" },
+    hook: { en: "Everything you have — your time, your money, your gifts, your influence, your platform — has been entrusted to you by God. You own nothing. You manage everything. The moment a leader forgets this, corruption begins.", fr: "Tout ce que vous avez — votre temps, votre argent, vos dons, votre influence — vous a été confié par Dieu. Vous ne possédez rien. Vous gérez tout. Dès qu'un leader l'oublie, la corruption commence." },
+    lesson: { en: `<h3>The Parable of the Talents — A Leadership Masterclass</h3><p>Matthew 25:14-30 is more than a financial lesson — it is a comprehensive theology of stewardship. Three servants are given different measures, and God's standard is not equal outcome, but faithful stewardship of what was given. The servant who received five returned five more. The one who received two returned two more. The one who buried his talent was condemned — not for what he did, but for what he failed to do.</p><h4>Four Dimensions of Stewardship</h4><ul><li><b>Time Stewardship:</b> Ephesians 5:16 — 'Redeeming the time, because the days are evil.' Every hour is kingdom currency.</li><li><b>Financial Stewardship:</b> The tithe is not the ceiling of generosity — it is the floor. A leader who mismanages money will eventually mismanage people.</li><li><b>Gift Stewardship:</b> 1 Peter 4:10 — 'Each of you should use whatever gift you have received to serve others.' Unused gifts are buried talents.</li><li><b>Influence Stewardship:</b> Your platform — however large or small — is a trust account. Every word, post, and decision either builds or diminishes that trust.</li></ul><blockquote>"We don't own our gifts, our time, or our influence. We are managers of heaven's resources on earth." — Lukong Chrysantus</blockquote>`, fr: `<h3>La Parabole des Talents — Un Chef-d'Œuvre de Leadership</h3><p>Matthieu 25 est plus qu'une leçon financière — c'est une théologie complète de l'intendance. Dieu ne demande pas des résultats égaux, mais une intendance fidèle de ce qui a été donné.</p>` },
+    verses: ["Matthew 25:21 — His master replied, 'Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things.'", "1 Peter 4:10 — Each of you should use whatever gift you have received to serve others, as faithful stewards of God's grace in its various forms.", "Ephesians 5:16 — Making the most of every opportunity, because the days are evil."],
+    questions: [
+      { q: "In the Parable of the Talents, the servant who was condemned:", a: ["Lost all his money", "Buried his talent and did nothing with it", "Spent it all on himself", "Gave it to the wrong person"], c: 1 },
+      { q: "Stewardship recognizes that a leader:", a: ["Owns all their resources", "Owns nothing — manages everything", "Should accumulate as much as possible", "Has no accountability for resources"], c: 1 },
+      { q: "The tithe is described as:", a: ["The ceiling of generosity", "The floor of generosity", "Optional for mature believers", "Only for the wealthy"], c: 1 },
+      { q: "1 Peter 4:10 says gifts should be used to:", a: ["Build personal wealth", "Serve others", "Impress leadership", "Secure your own future"], c: 1 },
+      { q: "Ephesians 5:16 speaks about redeeming:", a: ["Financial debt", "Time", "Relationships", "Ministry mistakes"], c: 1 },
+      { q: "God's standard in the Parable of the Talents is:", a: ["Equal outcome for all servants", "Faithful stewardship of what was given", "Accumulating the most resources", "Being the most visible servant"], c: 1 },
+      { q: "A leader who mismanages money will eventually:", a: ["Learn quickly and improve", "Mismanage people", "Be promoted to test them more", "Be forgiven without consequence"], c: 1 },
+      { q: "Influence stewardship means your platform is:", a: ["A personal entertainment channel", "A trust account", "Unrestricted personal property", "Only important if large"], c: 1 },
+      { q: "Unused gifts are compared to:", a: ["Resting athletes", "Buried talents", "Reserved blessings", "Future resources"], c: 1 },
+      { q: "Matthew 25:21 rewards the faithful servant by:", a: ["Giving him rest", "Putting him in charge of many things", "Doubling his original amount only", "Making him a preacher"], c: 1 },
+      { q: "Every hour is described as:", a: ["A personal resource to use freely", "Kingdom currency", "Secondary to financial resources", "Only valuable when productive"], c: 1 },
+      { q: "What begins when a leader forgets they are a steward, not an owner?", a: ["Stagnation", "Corruption", "Conflict", "Confusion"], c: 1 },
+      { q: "Influence stewardship applies to:", a: ["Only large public platforms", "Every word, post, and decision", "Only verbal communication", "Only written communication"], c: 1 },
+      { q: "The Parable of the Talents is described as:", a: ["Only a financial lesson", "A comprehensive theology of stewardship", "A story about banking", "A lesson for professional investors"], c: 1 },
+      { q: "Leaders are described as managers of:", a: ["Their personal assets", "Heaven's resources on earth", "Organizational budgets only", "Their team's time"], c: 1 }
+    ]
+  },
+  {
+    id: 8,
+    title: { en: "Divine Alignment & Purpose", fr: "Alignement Divin et But" },
+    hook: { en: "You can be busy and yet be completely out of alignment. You can be productive and yet be building the wrong thing entirely. Efficiency without alignment is just organized confusion.", fr: "Vous pouvez être occupé et complètement hors d'alignement. Vous pouvez être productif et pourtant construire la mauvaise chose. L'efficacité sans alignement, c'est de la confusion organisée." },
+    lesson: { en: `<h3>Leading from Heaven's Blueprint</h3><p>Proverbs 19:21 states: "Many are the plans in a person's heart, but it is the LORD's purpose that prevails." Divine alignment is not about abandoning planning — it is about ensuring your plans are submitted to and shaped by heaven's agenda.</p><h4>The Three Circles of Alignment</h4><ul><li><b>Personal Alignment:</b> Your daily habits, values, and decisions are consistent with who God has called you to be.</li><li><b>Relational Alignment:</b> The people in your inner circle are pulling you toward your purpose, not away from it.</li><li><b>Organizational Alignment:</b> The structures and systems you build serve the mission, not personal comfort or tradition for its own sake.</li></ul><p>Jeremiah 29:11 is perhaps the most quoted verse in leadership development for good reason: "For I know the plans I have for you — plans to prosper you and not to harm you, plans to give you hope and a future." God is not vague about purpose. He has a specific plan, and the servant leader's responsibility is to discover, align with, and execute it.</p><blockquote>"The most dangerous leader is one who has great capacity but no divine assignment. Skill without purpose is a loaded weapon with no target." — Lukong Chrysantus</blockquote>`, fr: `<h3>Diriger Depuis le Plan du Ciel</h3><p>Proverbes 19:21 : 'Beaucoup de projets dans le cœur de l'homme, mais c'est le dessein de l'Éternel qui s'accomplit.' L'alignement divin consiste à soumettre vos plans à l'agenda du ciel.</p>` },
+    verses: ["Proverbs 19:21 — Many are the plans in a person's heart, but it is the LORD's purpose that prevails.", "Jeremiah 29:11 — 'For I know the plans I have for you,' declares the LORD, 'plans to prosper you and not to harm you, plans to give you hope and a future.'", "Psalm 37:23 — The LORD makes firm the steps of the one who delights in him."],
+    questions: [
+      { q: "Being productive without alignment is described as:", a: ["Admirable efficiency", "Organized confusion", "Quiet faithfulness", "Strategic planning"], c: 1 },
+      { q: "Proverbs 19:21 states that ultimately, what prevails?", a: ["The leader's plans", "The organization's strategy", "The LORD's purpose", "The team's consensus"], c: 2 },
+      { q: "Personal alignment means your habits and decisions are consistent with:", a: ["Your peers' expectations", "Who God has called you to be", "Market demands", "Cultural norms"], c: 1 },
+      { q: "Relational alignment means your inner circle:", a: ["Always agrees with you", "Pulls you toward your purpose", "Has the most impressive resumes", "Never challenges you"], c: 1 },
+      { q: "Jeremiah 29:11 reveals that God's plans are to:", a: ["Test us through hardship only", "Prosper us and give us hope and a future", "Keep us humble through limitation", "Give us plans to discover on our own"], c: 1 },
+      { q: "Organizational alignment means systems serve:", a: ["Personal comfort", "The mission", "Tradition for its own sake", "The leader's vision only"], c: 1 },
+      { q: "Divine alignment is not about abandoning planning, but about:", a: ["Planning less frequently", "Submitting plans to heaven's agenda", "Following others' plans", "Avoiding strategic thinking"], c: 1 },
+      { q: "'Skill without purpose is...':", a: ["A sign of talent", "A loaded weapon with no target", "An asset waiting for activation", "Still better than no skill"], c: 1 },
+      { q: "Psalm 37:23 says God makes firm the steps of:", a: ["The most gifted", "The one who is wealthy", "The one who delights in him", "The most experienced"], c: 2 },
+      { q: "The most dangerous leader is described as one who has:", a: ["Great capacity but no divine assignment", "Limited capacity and no vision", "Vision but no team", "Resources but no budget"], c: 0 },
+      { q: "Jeremiah 29:11 is quoted because:", a: ["It is the most popular verse", "It reveals God has a specific purpose for leaders to discover", "It promises financial blessing", "It is the oldest leadership text"], c: 1 },
+      { q: "Divine alignment requires the leader to:", a: ["Pray without planning", "Discover, align with, and execute God's specific plan", "Wait passively for direction", "Follow the majority"], c: 1 },
+      { q: "The Three Circles of Alignment include all EXCEPT:", a: ["Personal alignment", "Relational alignment", "Financial alignment", "Organizational alignment"], c: 2 },
+      { q: "Being busy without alignment means:", a: ["You are working toward your purpose efficiently", "You may be building the wrong thing entirely", "You are on the fast track to success", "Your team is well-organized"], c: 1 },
+      { q: "God is described regarding purpose as:", a: ["Vague and mysterious", "Not specific at the individual level", "Clear and specific — not vague", "Silent on personal purpose"], c: 2 }
+    ]
+  },
+  {
+    id: 9,
+    title: { en: "Influence Through Values & Integrity", fr: "Influence par les Valeurs et l'Intégrité" },
+    hook: { en: "Charisma can open doors. Competence can keep them open. But only character can build the kind of lasting influence that outlives you. History is littered with charming, capable leaders who destroyed their legacies through compromised integrity.", fr: "Le charisme peut ouvrir des portes. La compétence peut les maintenir ouvertes. Mais seul le caractère peut construire une influence durable qui vous survit." },
+    lesson: { en: `<h3>Influence That Outlives You</h3><p>John Maxwell's Law of Influence states simply that leadership is influence — nothing more, nothing less. But the quality and durability of that influence depend entirely on the values and integrity that undergird it.</p><h4>The Integrity-Influence Equation</h4><p>Trust is the currency of influence. And trust is not given instantly — it is built incrementally through consistent alignment between words and actions, promises and deliverables, public persona and private life.</p><ul><li><b>Values clarify decisions.</b> When a leader has clearly defined values, they don't need to think from scratch in every crisis — their values become an automatic decision-making framework.</li><li><b>Integrity protects influence.</b> A single act of dishonesty can undo years of trust-building. Influence built on integrity is resilient; influence built on image is fragile.</li><li><b>Character creates culture.</b> Leaders create culture by what they tolerate, what they celebrate, and what they model. The culture of any organization is a mirror of its leader's character.</li></ul><blockquote>"The supreme quality for leadership is unquestionably integrity. Without it, no real success is possible." — Dwight D. Eisenhower</blockquote><h4>Values-Based Leadership in Practice</h4><p>Proverbs 11:3 declares: "The integrity of the upright guides them." When your values are internalized — not merely posted on a wall — they function as a moral compass in every high-pressure situation a leader will inevitably face.</p>`, fr: `<h3>Une Influence qui vous Survit</h3><p>La qualité et la durabilité de l'influence dépendent entièrement des valeurs et de l'intégrité qui la soutiennent. La confiance est la monnaie de l'influence, construite par la cohérence entre les paroles et les actes.</p>` },
+    verses: ["Proverbs 11:3 — The integrity of the upright guides them, but the unfaithful are destroyed by their duplicity.", "Luke 16:10 — Whoever can be trusted with very little can also be trusted with much, and whoever is dishonest with very little will also be dishonest with much.", "Daniel 6:4 — They could find no corruption in him, because he was trustworthy and neither corrupt nor negligent."],
+    questions: [
+      { q: "John Maxwell's Law of Influence defines leadership as:", a: ["Management", "Influence — nothing more, nothing less", "Authority plus skills", "Position plus charisma"], c: 1 },
+      { q: "Trust is described as:", a: ["A personality trait", "The currency of influence", "An outcome of popularity", "A natural result of position"], c: 1 },
+      { q: "Influence built on integrity is described as:", a: ["Temporary", "Fragile", "Resilient", "Slow to develop and ineffective"], c: 2 },
+      { q: "Values clarify decisions by:", a: ["Eliminating the need for wisdom", "Providing an automatic decision-making framework", "Always giving the easy answer", "Replacing the need for advisors"], c: 1 },
+      { q: "Proverbs 11:3 says the integrity of the upright:", a: ["Isolates them from others", "Guides them", "Makes life easier always", "Protects them from all opposition"], c: 1 },
+      { q: "Daniel 6:4 is an example of a leader who was:", a: ["Politically connected", "Extraordinarily gifted", "Trustworthy, not corrupt or negligent", "A strong military commander"], c: 2 },
+      { q: "A single act of dishonesty can:", a: ["Be easily forgiven and forgotten", "Undo years of trust-building", "Be managed with good PR", "Be overlooked in high performers"], c: 1 },
+      { q: "Leaders create culture through what they:", a: ["Say in public speeches", "Tolerate, celebrate, and model", "Write in policy documents", "Post on social media"], c: 1 },
+      { q: "Influence built on image rather than integrity is described as:", a: ["Resilient", "Powerful", "Fragile", "Long-lasting"], c: 2 },
+      { q: "What can open doors but cannot build lasting influence?", a: ["Integrity and character", "Charisma and competence alone", "Biblical knowledge", "Academic credentials"], c: 1 },
+      { q: "Eisenhower described integrity as:", a: ["One of many leadership qualities", "The supreme quality for leadership", "A private matter", "A religious concept not relevant to leadership"], c: 1 },
+      { q: "When values are internalized (not just posted on a wall), they function as:", a: ["A marketing tool", "A moral compass in high-pressure situations", "A replacement for policy", "A personality enhancer"], c: 1 },
+      { q: "Luke 16:10 connects honesty in small things to:", a: ["Being trusted with much", "Receiving public recognition", "Gaining more resources", "Being promoted in ministry"], c: 0 },
+      { q: "The culture of an organization mirrors:", a: ["Its founding documents", "Its market position", "Its leader's character", "The industry standard"], c: 2 },
+      { q: "The durability of a leader's influence depends on:", a: ["The size of their platform", "The strength of their personality", "The values and integrity that undergird it", "The number of their followers"], c: 2 }
+    ]
+  },
+  {
+    id: 10,
+    title: { en: "Excellence, Multiplication & Legacy", fr: "Excellence, Multiplication et Héritage" },
+    hook: { en: "Every leader will eventually leave their post. The question is not whether you will leave — but whether you will leave a legacy or a vacuum. Leaders who live only for the present build for themselves. Leaders who live for eternity build for others.", fr: "Tout leader finira par quitter son poste. La question n'est pas de savoir si vous partirez, mais si vous laisserez un héritage ou un vide. Les leaders qui vivent pour l'éternité construisent pour les autres." },
+    lesson: { en: `<h3>Building to Last</h3><p>Colossians 3:23 commands: "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters." Excellence is not perfectionism — it is bringing your full capacity to whatever you have been assigned, because ultimately, your audience is God.</p><h4>The Multiplication Mandate</h4><p>2 Timothy 2:2 gives the clearest picture of kingdom multiplication: "The things you have heard me say in the presence of many witnesses entrust to reliable people who will also be qualified to teach others." Paul to Timothy, Timothy to reliable people, reliable people to others — this is four generations of intentional multiplication in one verse.</p><ul><li><b>Duplication</b> produces more of the same. <b>Multiplication</b> produces leaders who produce leaders.</li><li>The servant leader's greatest question is not 'What have I built?' but 'Who have I built?'</li><li>Legacy is not what you leave behind — it is who you leave behind.</li></ul><blockquote>"A leader is great not because of his power, but because of his ability to empower others." — John Maxwell</blockquote><h4>Finishing Well</h4><p>2 Timothy 4:7 records Paul's triumphant declaration: "I have fought the good fight, I have finished the race, I have kept the faith." This is the aspiration of every servant leader — not just to begin with passion, but to finish with faithfulness. How you finish matters more than how you start.</p>`, fr: `<h3>Construire pour Durer</h3><p>Colossiens 3:23 commande : 'Quoi que vous fassiez, faites-le de tout votre cœur, comme pour le Seigneur.' L'excellence n'est pas le perfectionnisme — c'est apporter toute sa capacité à ce qui vous a été confié.</p>` },
+    verses: ["Colossians 3:23 — Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.", "2 Timothy 2:2 — The things you have heard me say in the presence of many witnesses entrust to reliable people who will also be qualified to teach others.", "2 Timothy 4:7 — I have fought the good fight, I have finished the race, I have kept the faith."],
+    questions: [
+      { q: "Colossians 3:23 instructs leaders to work with all their heart as working for:", a: ["Their employer", "The Lord", "Their community", "Their family"], c: 1 },
+      { q: "Excellence is defined in this module as:", a: ["Perfectionism in every task", "Bringing your full capacity to your God-given assignment", "Achieving the highest public recognition", "Having zero mistakes"], c: 1 },
+      { q: "2 Timothy 2:2 describes multiplication across how many generations?", a: ["Two", "Three", "Four", "Five"], c: 2 },
+      { q: "The difference between duplication and multiplication is:", a: ["Speed", "Multiplication produces leaders who produce leaders", "Duplication is spiritual; multiplication is organizational", "There is no real difference"], c: 1 },
+      { q: "The servant leader's greatest question is:", a: ["What have I built?", "Who have I built?", "How much have I earned?", "How large is my organization?"], c: 1 },
+      { q: "Legacy is ultimately:", a: ["What you leave behind materially", "Who you leave behind", "The organization you built", "Your published works"], c: 1 },
+      { q: "2 Timothy 4:7 records Paul's triumphant declaration about:", a: ["Defeating his enemies", "Completing his financial goals", "Fighting the good fight, finishing the race, keeping the faith", "Building the largest church"], c: 2 },
+      { q: "Finishing well is described as mattering:", a: ["Less than starting well", "More than how you start", "Equally to how you start", "Only to those who were public figures"], c: 1 },
+      { q: "John Maxwell's quote in this module states a leader is great because of their ability to:", a: ["Accumulate power", "Empower others", "Build large organizations", "Achieve personal success"], c: 1 },
+      { q: "Leaders who live only for the present build:", a: ["For others' benefit", "For themselves", "For the next generation", "For God's kingdom"], c: 1 },
+      { q: "The ultimate audience for a servant leader's excellence is:", a: ["Their supervisor", "Their clients", "God", "Their community"], c: 2 },
+      { q: "Paul's model in 2 Timothy 2:2 begins with Paul teaching:", a: ["Crowds directly", "Timothy", "The church elders", "New converts"], c: 1 },
+      { q: "A leader who leaves a vacuum instead of a legacy did not:", a: ["Work hard enough", "Invest in multiplying other leaders", "Build a large enough organization", "Have enough resources"], c: 1 },
+      { q: "Excellence in the Kingdom is 'not perfectionism' but rather:", a: ["Doing things quickly", "Doing things publicly", "Doing things with full heart as unto the Lord", "Doing things that others approve of"], c: 2 },
+      { q: "The aspiration of every servant leader at the end of their journey is:", a: ["Financial security for their family", "Not just to begin with passion but to finish with faithfulness", "To have built the largest possible organization", "To be widely recognized for their contributions"], c: 1 }
+    ]
+  }
+];
+
+// ============================================================
+// APP STATE
+// ============================================================
+let currentLang = 'en';
+let currentUser = null;
+let activeModule = null;
+let quizSubmitted = false;
+
+function loadUser() {
+  try { currentUser = JSON.parse(localStorage.getItem('sli_user')) || null; } catch { currentUser = null; }
+}
+function saveUser() { localStorage.setItem('sli_user', JSON.stringify(currentUser)); }
+loadUser();
+
+// ============================================================
+// LANGUAGE
+// ============================================================
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'fr' : 'en';
+  document.getElementById('langBtn').innerText = currentLang === 'en' ? 'FR' : 'EN';
+  applyLang();
+  if (currentUser) renderModules();
+}
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + currentLang);
+    if (val) el.innerHTML = val;
+  });
+}
+
+// ============================================================
+// NAV SCROLL
+// ============================================================
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// ============================================================
+// SHOW / HIDE AUTH
+// ============================================================
+function showAuth(type) {
+  hideAllSections();
+  document.getElementById('auth-section').classList.remove('hidden');
+  document.getElementById('auth-section').style.display = 'flex';
+  document.getElementById('auth-section').style.flexDirection = 'column';
+  document.getElementById('auth-section').style.alignItems = 'center';
+  document.getElementById('auth-section').style.justifyContent = 'center';
+  window.scrollTo(0, 0);
+}
+
+function hideAllSections() {
+  ['hero','about','course','pricing','contact'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelector('footer').style.display = 'none';
+  document.querySelector('.stats-bar').style.display = 'none';
+}
+function showAllSections() {
+  ['hero','about','course','pricing','contact'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = '';
+  });
+  document.querySelector('footer').style.display = '';
+  document.querySelector('.stats-bar').style.display = '';
+}
+
+function backToSite() {
+  document.getElementById('auth-section').classList.add('hidden');
+  showAllSections();
+}
+
+function switchToLogin(e) {
+  e.preventDefault();
+  document.getElementById('register-form').classList.add('hidden');
+  document.getElementById('login-form').classList.remove('hidden');
+  document.getElementById('auth-title').innerText = currentLang === 'en' ? 'Log In' : 'Connexion';
+  document.getElementById('auth-subtitle').innerText = currentLang === 'en' ? 'Welcome back.' : 'Bienvenue à nouveau.';
+}
+function switchToRegister(e) {
+  e.preventDefault();
+  document.getElementById('register-form').classList.remove('hidden');
+  document.getElementById('login-form').classList.add('hidden');
+  document.getElementById('auth-title').innerText = currentLang === 'en' ? 'Create Account' : 'Créer un Compte';
+}
+
+// ============================================================
+// REGISTER / LOGIN
+// ============================================================
+function doRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass = document.getElementById('reg-pass').value.trim();
+  const ref = document.getElementById('pay-ref').value.trim();
+  if (!name || !email || !pass || !ref) { showToast('Please fill in all fields.'); return; }
+  const users = getUsers();
+  if (users[email]) { showToast('Account already exists. Please log in.'); switchToLogin({preventDefault:()=>{}}); return; }
+  users[email] = { name, email, pass, progress: 0, scores: {} };
+  localStorage.setItem('sli_users', JSON.stringify(users));
+  currentUser = users[email];
+  saveUser();
+  loadDashboard();
+  showToast(`Welcome, ${name}! Your journey begins now.`);
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value.trim();
+  if (!email || !pass) { showToast('Please enter email and password.'); return; }
+  const users = getUsers();
+  if (!users[email] || users[email].pass !== pass) { showToast('Incorrect email or password.'); return; }
+  currentUser = users[email];
+  saveUser();
+  loadDashboard();
+  showToast(`Welcome back, ${currentUser.name}!`);
+}
+
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem('sli_user');
+  document.getElementById('dashboard').classList.add('hidden');
+  showAllSections();
+  showToast('You have been logged out.');
+}
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem('sli_users')) || {}; } catch { return {}; }
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function loadDashboard() {
+  document.getElementById('auth-section').classList.add('hidden');
+  hideAllSections();
+  const dash = document.getElementById('dashboard');
+  dash.classList.remove('hidden');
+  dash.style.display = 'block';
+  window.scrollTo(0, 0);
+  const pct = Math.round((currentUser.progress / courseData.length) * 100);
+  document.getElementById('welcome-msg').innerHTML = `Welcome back, <span>${currentUser.name}</span>`;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-label').innerText = `${currentUser.progress} of ${courseData.length} modules completed (${pct}%)`;
+  renderModules();
+  document.getElementById('course-content').style.display = 'none';
+  document.getElementById('module-list').style.display = 'block';
+  if (currentUser.progress >= courseData.length) {
+    document.getElementById('cert-section').classList.remove('hidden');
+    generateCertificate();
+  } else {
+    document.getElementById('cert-section').classList.add('hidden');
+  }
+}
+
+function renderModules() {
+  const list = document.getElementById('module-list');
+  list.innerHTML = '';
+  courseData.forEach((mod, index) => {
+    const isLocked = index > currentUser.progress;
+    const score = currentUser.scores[mod.id];
+    let rightEl = '';
+    if (isLocked) rightEl = `<span class="lock-icon">🔒</span>`;
+    else if (score) rightEl = `<span class="score-badge">✓ ${score}%</span>`;
+    else rightEl = `<button class="btn btn-gold btn-sm btn-start" onclick="startModule(${mod.id})">Start →</button>`;
+    list.innerHTML += `
+      <div class="module-row${isLocked ? ' locked' : ''}">
+        <div class="mod-num-badge">${mod.id}</div>
+        <div style="flex:1;">
+          <div class="mod-row-title">${mod.title[currentLang]}</div>
+          <div class="mod-row-sub">${isLocked ? (currentLang==='en'?'Complete previous module to unlock':'Terminez le module précédent pour débloquer') : (score ? (currentLang==='en'?'Completed':'Terminé') : (currentLang==='en'?'Ready to begin':'Prêt à commencer'))}</div>
+        </div>
+        ${rightEl}
+      </div>`;
+  });
+}
+
+// ============================================================
+// MODULE / LESSON
+// ============================================================
+function startModule(id) {
+  activeModule = courseData.find(m => m.id === id);
+  quizSubmitted = false;
+  document.getElementById('module-list').style.display = 'none';
+  const cc = document.getElementById('course-content');
+  cc.style.display = 'block';
+
+  // Lesson body
+  const body = document.getElementById('lesson-body');
+  body.innerHTML = `
+    <h2>Module ${activeModule.id}: ${activeModule.title[currentLang]}</h2>
+    <div class="lesson-hook">${activeModule.hook[currentLang]}</div>
+    ${activeModule.lesson[currentLang]}
+  `;
+
+  // Verses
+  const vb = document.getElementById('verse-box');
+  if (activeModule.verses && activeModule.verses.length) {
+    vb.style.display = 'block';
+    vb.innerHTML = `<h4>📖 ${currentLang==='en'?'Key Scriptures':'Versets Clés'}</h4><ul>${activeModule.verses.map(v=>`<li>${v}</li>`).join('')}</ul>`;
+  } else { vb.style.display = 'none'; }
+
+  // Quiz
+  const qb = document.getElementById('quiz-box');
+  if (activeModule.questions && activeModule.questions.length) {
+    qb.style.display = 'block';
+    document.getElementById('quiz-result-box').style.display = 'none';
+    document.getElementById('quiz-submit-btn').style.display = '';
+    document.getElementById('quiz-retry-btn').style.display = 'none';
+    renderQuiz();
+  } else { qb.style.display = 'none'; }
+
+  window.scrollTo(0, 0);
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-questions');
+  container.innerHTML = activeModule.questions.map((q, qIdx) => `
+    <div class="quiz-item">
+      <p>${qIdx + 1}. ${q.q}</p>
+      ${q.a.map((opt, oIdx) => `
+        <label class="q-option" id="opt-${qIdx}-${oIdx}">
+          <input type="radio" name="q${qIdx}" value="${oIdx}"> ${opt}
+        </label>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function submitQuiz() {
+  if (quizSubmitted) return;
+  let correct = 0;
+  let unanswered = false;
+  activeModule.questions.forEach((q, idx) => {
+    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+    if (!sel) { unanswered = true; return; }
+    const chosen = parseInt(sel.value);
+    const correctOpt = document.getElementById(`opt-${idx}-${q.c}`);
+    const chosenOpt = document.getElementById(`opt-${idx}-${chosen}`);
+    if (chosenOpt) chosenOpt.classList.add(chosen === q.c ? 'correct' : 'wrong');
+    if (correctOpt && chosen !== q.c) correctOpt.classList.add('correct');
+    if (chosen === q.c) correct++;
+  });
+  if (unanswered) { showToast(currentLang==='en'?'Please answer all questions.':'Veuillez répondre à toutes les questions.'); return; }
+  quizSubmitted = true;
+  const score = Math.round((correct / activeModule.questions.length) * 100);
+  const passed = score >= 80;
+  const rb = document.getElementById('quiz-result-box');
+  rb.style.display = 'block';
+  rb.className = 'quiz-result ' + (passed ? 'pass' : 'fail');
+  rb.innerHTML = `
+    <div class="score-big">${score}%</div>
+    <p>${passed 
+      ? (currentLang==='en'?`🎉 Excellent! You passed with ${score}%. Module ${activeModule.id} complete!`:`🎉 Excellent ! Vous avez réussi avec ${score}%. Module ${activeModule.id} terminé !`)
+      : (currentLang==='en'?`You scored ${score}%. You need 80% to pass. Review the lesson and try again.`:`Vous avez obtenu ${score}%. Il faut 80% pour réussir. Révisez et réessayez.`)
+    }</p>`;
+  document.getElementById('quiz-submit-btn').style.display = 'none';
+  if (passed) {
+    currentUser.scores[activeModule.id] = score;
+    if (activeModule.id > currentUser.progress) currentUser.progress = activeModule.id;
+    const allUsers = getUsers();
+    if (allUsers[currentUser.email]) { allUsers[currentUser.email] = currentUser; localStorage.setItem('sli_users', JSON.stringify(allUsers)); }
+    saveUser();
+    setTimeout(() => backToDashboard(), 2200);
+  } else {
+    document.getElementById('quiz-retry-btn').style.display = '';
+  }
+  rb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function retryQuiz() {
+  quizSubmitted = false;
+  document.getElementById('quiz-result-box').style.display = 'none';
+  document.getElementById('quiz-submit-btn').style.display = '';
+  document.getElementById('quiz-retry-btn').style.display = 'none';
+  renderQuiz();
+  document.getElementById('quiz-box').scrollIntoView({ behavior: 'smooth' });
+}
+
+function backToDashboard() {
+  document.getElementById('course-content').style.display = 'none';
+  document.getElementById('module-list').style.display = 'block';
+  loadDashboard();
+  window.scrollTo(0, 0);
+}
+
+// ============================================================
+// CERTIFICATE
+// ============================================================
+function generateCertificate() {
+  const canvas = document.getElementById('certificate-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.style.display = 'block';
+  const W = 900, H = 640;
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#FAF8F3');
+  bg.addColorStop(1, '#F0EBE0');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer border
+  ctx.strokeStyle = '#1A3C6E';
+  ctx.lineWidth = 16;
+  ctx.strokeRect(12, 12, W - 24, H - 24);
+  ctx.strokeStyle = '#C9A84C';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(26, 26, W - 52, H - 52);
+
+  // Corner ornaments
+  const corners = [[40,40],[W-40,40],[40,H-40],[W-40,H-40]];
+  corners.forEach(([x,y]) => {
+    ctx.fillStyle = '#C9A84C';
+    ctx.beginPath();
+    ctx.arc(x, y, 6, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Header decoration
+  ctx.fillStyle = '#1A3C6E';
+  ctx.fillRect(60, 55, W - 120, 4);
+
+  // Institute name
+  ctx.fillStyle = '#1A3C6E';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 15px Georgia';
+  ctx.letterSpacing = '6px';
+  ctx.fillText('SERVANT  LEADERSHIP  INSTITUTE', W / 2, 100);
+
+  // Divider line
+  ctx.fillStyle = '#C9A84C';
+  ctx.fillRect(W/2 - 120, 115, 240, 2);
+
+  // Certificate of text
+  ctx.fillStyle = '#555';
+  ctx.font = 'italic 18px Georgia';
+  ctx.fillText('Certificate of Completion', W / 2, 160);
+
+  // THIS IS TO CERTIFY
+  ctx.fillStyle = '#333';
+  ctx.font = '15px Arial';
+  ctx.fillText('This is to certify that', W / 2, 210);
+
+  // Name
+  ctx.fillStyle = '#C9A84C';
+  ctx.font = 'bold 52px Georgia';
+  ctx.fillText(currentUser.name, W / 2, 290);
+
+  // Line under name
+  ctx.strokeStyle = '#C9A84C';
+  ctx.lineWidth = 1.5;
+  const nameWidth = Math.min(ctx.measureText(currentUser.name).width + 40, 500);
+  ctx.beginPath();
+  ctx.moveTo(W/2 - nameWidth/2, 308);
+  ctx.lineTo(W/2 + nameWidth/2, 308);
+  ctx.stroke();
+
+  // has successfully completed
+  ctx.fillStyle = '#333';
+  ctx.font = '15px Arial';
+  ctx.fillText('has successfully completed the transformational course', W / 2, 352);
+
+  // Course title
+  ctx.fillStyle = '#1A3C6E';
+  ctx.font = 'bold 19px Georgia';
+  ctx.fillText('THE SERVANT LEADERSHIP TRANSFORMATION PATHWAY', W / 2, 392);
+
+  // Details
+  ctx.fillStyle = '#777';
+  ctx.font = '13px Arial';
+  ctx.fillText('10 Modules · Biblical Foundations · Excellence & Multiplication', W / 2, 430);
+
+  // Divider
+  ctx.fillStyle = '#ddd';
+  ctx.fillRect(80, 460, W - 160, 1);
+
+  // Date and signature area
+  const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  ctx.fillStyle = '#555';
+  ctx.font = '13px Arial';
+  ctx.textAlign = 'left';
+  ctx.fillText(`Date: ${dateStr}`, 100, 505);
+
+  ctx.textAlign = 'right';
+  ctx.fillText('Lukong Chrysantus', W - 100, 495);
+  ctx.strokeStyle = '#999';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(W - 260, 500);
+  ctx.lineTo(W - 100, 500);
+  ctx.stroke();
+  ctx.font = '12px Arial';
+  ctx.fillStyle = '#888';
+  ctx.fillText('Program Coordinator', W - 100, 518);
+
+  // Bottom border
+  ctx.fillStyle = '#1A3C6E';
+  ctx.fillRect(60, H - 60, W - 120, 4);
+}
+
+function downloadCert() {
+  const link = document.createElement('a');
+  link.download = `SLI_Certificate_${currentUser.name.replace(/ /g,'_')}.png`;
+  link.href = document.getElementById('certificate-canvas').toDataURL('image/png');
+  link.click();
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('DOMContentLoaded', () => {
+  if (currentUser) loadDashboard();
+});
+  </script>
+</body>
+</html>
